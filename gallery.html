@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemeSave — Meme Gallery</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>" />
+  <meta name="description" content="Browse, search, filter, and download free-to-reuse memes on MemeSave." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-purple" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" id="brand-logo">
+        <span class="brand-emoji" aria-hidden="true">🐸</span>
+        <span class="brand-text">Meme<span class="accent-blue">Save</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Meme Studio</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="history.html" class="nav-link">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-title">🔥 Meme Gallery</h1>
+        <p class="section-sub">Search by keyword, filter by category group, pick your export format, and download or edit any meme.</p>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-header">
+          <div class="gallery-controls">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <label for="gallery-search" class="sr-only">Search memes</label>
+              <input type="search" id="gallery-search" placeholder="Search memes (e.g. frog, cat, coding)..." />
+            </div>
+          </div>
+
+          <div class="gallery-format-bar">
+            <span class="sample-label">Download format:</span>
+            <div class="format-selector format-selector-compact" role="radiogroup" aria-label="Download image format">
+              <button type="button" class="format-btn active" data-format="png">PNG</button>
+              <button type="button" class="format-btn" data-format="jpg">JPG</button>
+              <button type="button" class="format-btn" data-format="webp">WebP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter memes by category">
+          <button type="button" class="filter-pill active" data-category="all">All</button>
+          <button type="button" class="filter-pill" data-category="reactions">😂 Reactions</button>
+          <button type="button" class="filter-pill" data-category="coding">💻 Coding</button>
+          <button type="button" class="filter-pill" data-category="classic">🏆 Classic</button>
+          <button type="button" class="filter-pill" data-category="uploaded">📁 Uploaded</button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <div id="gallery-empty" class="empty-state hidden">
+          <span class="empty-emoji">🕵️‍♂️</span>
+          <p>No memes match your search. Try another keyword or upload your own in the Studio!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© MemeSave — Made for Meme Lovers 😂</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/memes-data.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

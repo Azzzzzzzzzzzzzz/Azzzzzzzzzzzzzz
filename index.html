@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Animated background glow & floating meme icons -->
   <div class="bg-orb bg-orb-purple" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
   <div class="floating-memes" aria-hidden="true">
@@ -25,20 +24,19 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="brand-logo">
+      <a href="index.html" class="brand" id="brand-logo">
         <span class="brand-emoji" aria-hidden="true">🐸</span>
         <span class="brand-text">Meme<span class="accent-blue">Save</span></span>
       </a>
       <nav class="header-nav" aria-label="Primary Navigation">
-        <a href="#studio" class="nav-link">Meme Studio</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#history" class="nav-link">History</a>
+        <a href="index.html" class="nav-link active">Meme Studio</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="history.html" class="nav-link">History</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-icons" aria-hidden="true">
@@ -51,7 +49,6 @@
           Paste any permitted public image URL or upload from your device, add custom meme captions, preview live, and export in <strong>PNG</strong>, <strong>JPG</strong>, or <strong>WebP</strong>.
         </p>
 
-        <!-- URL Paste + Upload Controls -->
         <div class="input-hub" id="input-hub">
           <form id="url-form" class="url-form" novalidate>
             <label for="meme-url-input" class="sr-only">Paste public meme image URL</label>
@@ -73,18 +70,15 @@
             </button>
           </form>
 
-          <!-- Status / Error Message Banner -->
           <div id="url-feedback" class="feedback-banner hidden" role="alert" aria-live="polite"></div>
 
           <div class="hub-actions-row">
-            <!-- Device Upload -->
             <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Upload meme from device">
               <input type="file" id="file-upload-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
               <span class="upload-icon" aria-hidden="true">📁</span>
               <span>Upload from Device or Drag &amp; Drop</span>
             </div>
 
-            <!-- Quick Sample Public URLs -->
             <div class="sample-links">
               <span class="sample-label">Try public links:</span>
               <button type="button" class="chip-btn" data-sample-url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/800px-Cat03.jpg">
@@ -102,16 +96,17 @@
       </div>
     </section>
 
-    <!-- Meme Studio: Live Preview + Text Editor + Format Download -->
     <section class="studio-section" id="studio">
       <div class="container">
         <div class="section-head">
-          <h2>🎨 Meme Preview &amp; Caption Studio</h2>
-          <span class="section-meta" id="active-meme-meta">Ready to customize &amp; download</span>
+          <div>
+            <h2>🎨 Meme Preview &amp; Caption Studio</h2>
+            <span class="section-meta" id="active-meme-meta">Ready to customize &amp; download</span>
+          </div>
+          <a href="gallery.html" class="btn btn-secondary btn-sm">🔥 Browse Meme Gallery →</a>
         </div>
 
         <div class="studio-grid">
-          <!-- Left: Live Canvas Preview -->
           <div class="preview-card">
             <div class="canvas-stage" id="canvas-stage">
               <canvas id="meme-canvas" width="800" height="800" aria-label="Meme preview canvas"></canvas>
@@ -131,7 +126,6 @@
             </div>
           </div>
 
-          <!-- Right: Simple Text Editor & Download Controls -->
           <div class="editor-card">
             <div class="editor-group">
               <h3>✏️ Add Meme Text</h3>
@@ -185,65 +179,10 @@
                 ⬇️ Download Meme (<span id="selected-format-label">PNG</span>)
               </button>
               <p class="helper-note">
-                Tip: All downloads are processed locally in your browser. Selected format also applies to gallery card downloads.
+                Tip: All downloads are processed locally in your browser. Selected format is shared across pages.
               </p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Meme Gallery -->
-    <section class="gallery-section" id="gallery">
-      <div class="container">
-        <div class="gallery-header">
-          <div>
-            <h2>🔥 Meme Gallery</h2>
-            <p class="section-sub">Free-to-reuse sample templates &amp; your uploaded memes. Click Download or Edit!</p>
-          </div>
-          <div class="gallery-controls">
-            <div class="search-wrap">
-              <span class="search-icon" aria-hidden="true">🔍</span>
-              <label for="gallery-search" class="sr-only">Search memes</label>
-              <input type="search" id="gallery-search" placeholder="Search memes (e.g. frog, cat, coding)..." />
-            </div>
-          </div>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div class="filter-bar" role="tablist" aria-label="Filter memes by category">
-          <button type="button" class="filter-pill active" data-category="all">All</button>
-          <button type="button" class="filter-pill" data-category="reactions">😂 Reactions</button>
-          <button type="button" class="filter-pill" data-category="coding">💻 Coding</button>
-          <button type="button" class="filter-pill" data-category="classic">🏆 Classic</button>
-          <button type="button" class="filter-pill" data-category="uploaded">📁 Uploaded</button>
-        </div>
-
-        <!-- Gallery Grid -->
-        <div id="gallery-grid" class="gallery-grid"></div>
-        <div id="gallery-empty" class="empty-state hidden">
-          <span class="empty-emoji">🕵️‍♂️</span>
-          <p>No memes match your search. Try another keyword or upload your own!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Recent / Download History -->
-    <section class="history-section" id="history">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>🕒 Recent History</h2>
-            <p class="section-sub">Memes you recently previewed, uploaded, or downloaded.</p>
-          </div>
-          <button type="button" id="clear-history-btn" class="btn btn-danger btn-sm">
-            🗑️ Clear History
-          </button>
-        </div>
-        <div id="history-list" class="history-list"></div>
-        <div id="history-empty" class="empty-state">
-          <span class="empty-emoji">📭</span>
-          <p>Your history is empty. Preview or download a meme to see it here!</p>
         </div>
       </div>
     </section>
@@ -255,9 +194,9 @@
     </div>
   </footer>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="js/memes-data.js"></script>
+  <script src="js/studio.js"></script>
 </body>
 </html>
