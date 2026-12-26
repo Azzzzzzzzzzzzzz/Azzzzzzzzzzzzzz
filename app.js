@@ -283,7 +283,7 @@
       webp: "image/webp",
     };
     const mime = mimeMap[format] || "image/png";
-    const filename = `memesave-${slugify(title)}.${format}`;
+    const filename = `memeboy-${slugify(title)}.${format}`;
 
     // For JPG, ensure opaque background if source had alpha
     let exportSource = targetCanvas;
